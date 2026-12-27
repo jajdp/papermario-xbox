@@ -2,10 +2,18 @@
 
 *(Español: [README.es.md](README.es.md))*
 
-Two scripts. `compilar-nativo.cmd` configures and builds the author's UWP target with the two workarounds this project needs (CMake's compiler probe disabled, and `VCPKG_ROOT` put back after `vcvars` moves it). `pm_empaquetar.ps1` generates the tiles from your own images, packages with MSBuild and signs with your certificate.
+Run them in this order, as [`../docs/INSTALL.md`](../docs/INSTALL.md) says:
 
-Every path is a parameter and the certificate thumbprint is one too: there is no value in here
-pointing at the machine these were written on, and no thumbprint baked in.
+| | |
+|---|---|
+| `preparar.ps1` | Downloads the game's project and what it is built with, and applies the patch |
+| `compilar.ps1` | Builds the game. If it is cut, or you change something, it goes on from where it was |
+| `empaquetar.ps1 -Version 1.0.0.0` | Packages it and signs it with your certificate |
 
-`-Version` has to go up on every cycle. The console will not replace an installed package with
+`comun.ps1` is what the three share; it is not run on its own.
+
+There is no path to edit: everything goes in the folder that contains this repository. Each step leaves everything it says in
+`registros\`, next to it.
+
+`-Version` has to go up with every package. The console will not replace an installed package with
 another one carrying the same version, and the failure looks like the new build is broken.

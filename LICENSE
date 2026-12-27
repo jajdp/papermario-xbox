@@ -23,8 +23,7 @@ SOFTWARE.
 ---
 
 This MIT license covers the FIRST-PARTY work in this repository: the packaging patch
-(patches/), the build and packaging tooling (tools/), the package manifest (package/), and the
-documentation.
+(patches/), the build and packaging scripts (tools/), and the documentation.
 
 The port itself is not ours: it is JRickey/PaperBoat (https://github.com/JRickey/PaperBoat),
 under CC0-1.0, and the few lines quoted from its tree so the patch knows where the change goes

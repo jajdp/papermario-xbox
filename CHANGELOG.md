@@ -2,6 +2,43 @@
 
 All notable changes to this recipe. Dates are `YYYY-MM-DD`.
 
+## 1.1.0 — 2026-12-27
+
+### Fixed
+
+- **The instructions could not be followed, and now they can.** They started from a tree without saying how to get
+  it, they called a script with an option it did not have, and the scripts looked for folders that only existed on
+  the PC where they were written. [docs/INSTALL.md](docs/INSTALL.md) is new: nine steps, from an empty folder to the
+  game on the console. Everything that happens on the PC — downloading, building, packaging, signing and getting the
+  game's data out of the ROM — was done that way, with the commands on that page, before publishing it. The package
+  that came out of it has not been installed on a console: the one that ran there, in October, was built from the same
+  commit with the scripts of that time.
+- **`docs/HOW-IT-WORKS.md` said that the compiler check was turned off, and it was not that.** The project's file for
+  clang-cl is left out, and CMake is given the compiler directly.
+
+### Added
+
+- `tools/preparar.ps1` and `tools/compilar.ps1`, and `tools/empaquetar.ps1` instead of the old packaging script. No
+  path to edit: everything goes in the folder that contains the repository. They say which part of Visual Studio is
+  missing, use its own CMake and Ninja even if the PC has others, leave a log of each step, and go on from where they
+  were if they are cut.
+- Every piece is fetched in one fixed version: the author's branch, its two submodules and vcpkg.
+- A warning about a bug of the version the branch starts from: left alone on the title screen, the game closes after
+  some five minutes.
+- In the credits, everything that travels in the package, each with its license: libultraship, Torch, the SDL2, GLFW,
+  libuwp, Mesa and `dxil.dll` of `uwp-dep`, the typefaces of the menu and the libraries the game is built with.
+
+### Changed
+
+- The package keeps the name and the images the author gave it. Before, it needed a manifest and thirteen images that
+  this repository did not have.
+- `patches/01-package-all-tiles.patch` does the same, with its comment in English.
+
+### Removed
+
+- `tools/compilar-nativo.cmd`, `tools/pm_empaquetar.ps1` and `package/`. The author's manifest is used as it is, with
+  your certificate's name in it.
+
 ## 1.0.5 — 2026-11-03
 
 ### Changed

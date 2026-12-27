@@ -2,10 +2,18 @@
 
 *(English: [README.md](README.md))*
 
-Dos scripts. `compilar-nativo.cmd` configura y compila el objetivo UWP del autor con los dos apaños que este proyecto necesita (la prueba de compilador de CMake desactivada y `VCPKG_ROOT` repuesto después de que `vcvars` lo mueva). `pm_empaquetar.ps1` genera los mosaicos desde tus propias imágenes, empaqueta con MSBuild y firma con tu certificado.
+Se ejecutan en este orden, como dice [`../docs/INSTALL.es.md`](../docs/INSTALL.es.md):
 
-Cada ruta es un parámetro, y la huella del certificado también: aquí no hay ningún valor que apunte
-a la máquina donde se escribieron, ni ninguna huella metida dentro.
+| | |
+|---|---|
+| `preparar.ps1` | Descarga el proyecto del juego y aquello con lo que se compila, y aplica el parche |
+| `compilar.ps1` | Compila el juego. Si se corta, o si cambias algo, sigue por donde iba |
+| `empaquetar.ps1 -Version 1.0.0.0` | Lo empaqueta y lo firma con tu certificado |
 
-El `-Version` tiene que subir en cada ciclo. La consola no reemplaza un paquete instalado por otro
-con la misma versión, y el fallo parece que la compilación nueva está rota.
+`comun.ps1` es lo que comparten los tres; no se ejecuta solo.
+
+No hay ninguna ruta que cambiar: todo va en la carpeta que contiene a este repositorio. Cada paso deja todo lo que dice en
+`registros\`, al lado.
+
+`-Version` tiene que subir en cada paquete. La consola no reemplaza un paquete instalado por otro que
+lleve la misma versión, y el fallo se parece a que la compilación nueva está rota.
