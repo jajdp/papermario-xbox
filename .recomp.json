@@ -1,0 +1,53 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Paper Mario",
+  "wikidata": "Q149998",
+  "system": "N64",
+  "type": "port",
+  "original": {
+    "region": "USA",
+    "serial": "NUS-NMQE-USA",
+    "sha1": "3837f44cda784b466c9a2d99df70d77c322b97a0",
+    "crc32": "a7f5cd7e",
+    "size": 41943040
+  },
+  "project": "PaperBoat for Xbox: recipe for the UWP port",
+  "status": "in-progress",
+  "targets": [
+    "Xbox Series"
+  ],
+  "toolchain": "Libultraship",
+  "approach": "Recipe to build, package and install JRickey's UWP port: the uwp-xbox branch of their PaperBoat.",
+  "started": "2026-10-02",
+  "maintainers": [
+    {
+      "name": "jajdp",
+      "link": "https://github.com/jajdp"
+    }
+  ],
+  "links": [
+    {
+      "label": "Original UWP port",
+      "url": "https://github.com/JRickey/PaperBoat"
+    },
+    {
+      "label": "Original project",
+      "url": "https://github.com/HarbourMasters/PaperBoat"
+    },
+    {
+      "label": "Decompilation it builds on",
+      "url": "https://github.com/pmret/papermario"
+    }
+  ],
+  "help": [
+    "Play it with a controller and report how far it gets",
+    "Test it on an Xbox Series S"
+  ],
+  "tags": [
+    "xbox",
+    "uwp",
+    "dev-mode",
+    "rpg"
+  ],
+  "notes": "The Xbox port is not ours: it is by JRickey, in the uwp-xbox branch of their PaperBoat, on top of the one by Harbour Masters. This repository has the recipe to build, package and install it, with no executables. On a Series X the intro ran. Still to do: play it with a controller. Left alone on the title screen it closes after five minutes, a bug of the original that its version 1.0.2 already fixes."
+}
